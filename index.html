@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Officielle</title>
+    <style>
+        /* Design System iOS */
+        :root {
+            --ios-bg: #F2F2F7;
+            --ios-surface: #FFFFFF;
+            --ios-text: #1C1C1E;
+            --ios-text-sec: #8E8E93;
+            --ios-blue: #007AFF;
+            --ios-green: #34C759;
+            --ios-pink: #E1306C; /* Couleur proche d'Instagram */
+            --ios-border: #E5E5EA;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        
+        body { background-color: var(--ios-bg); color: var(--ios-text); -webkit-font-smoothing: antialiased; }
+
+        /* Navigation */
+        header { 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            position: sticky; top: 0; z-index: 1000; 
+            border-bottom: 1px solid var(--ios-border); 
+            padding: 15px 20px; text-align: center; 
+        }
+        header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+        nav { display: flex; justify-content: center; gap: 20px; margin-top: 15px; overflow-x: auto; padding-bottom: 5px; }
+        nav a { text-decoration: none; color: var(--ios-text-sec); font-weight: 600; font-size: 15px; transition: color 0.2s; }
+        nav a:hover, nav a:active { color: var(--ios-blue); }
+
+        /* Contenu */
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .category-title { font-size: 28px; font-weight: 700; margin: 40px 0 20px; border-bottom: 2px solid var(--ios-border); padding-bottom: 10px; }
+        .subcategory-title { font-size: 20px; font-weight: 600; color: var(--ios-text-sec); margin: 20px 0 15px; }
+
+        /* Grille Produits */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        
+        /* Carte Produit */
+        .card { 
+            background: var(--ios-surface); 
+            border-radius: 20px; 
+            padding: 16px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04); 
+            display: flex; flex-direction: column; 
+        }
+        .img-placeholder { 
+            width: 100%; height: 220px; 
+            background-color: #E5E5EA; 
+            border-radius: 12px; 
+            margin-bottom: 15px; 
+            display: flex; align-items: center; justify-content: center; color: var(--ios-text-sec); 
+        }
+        .product-name { font-size: 17px; font-weight: 600; margin-bottom: 5px; }
+        .product-price { font-size: 16px; font-weight: 500; color: var(--ios-text-sec); margin-bottom: 20px; }
+
+        /* Boutons */
+        .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+        .btn { 
+            width: 100%; padding: 14px; 
+            border-radius: 14px; 
+            border: none; 
+            font-size: 15px; font-weight: 600; 
+            text-align: center; text-decoration: none; 
+            cursor: pointer; 
+            transition: opacity 0.2s; 
+        }
+        .btn:active { opacity: 0.7; }
+        .btn-wa { background-color: var(--ios-green); color: white; }
+        .btn-ig { background-color: var(--ios-pink); color: white; }
+        .btn-bank { background-color: var(--ios-blue); color: white; }
+
+        /* Fenêtre Modale (Virement) */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); backdrop-filter: blur(5px);
+            z-index: 2000; align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background: var(--ios-surface); padding: 30px; border-radius: 24px;
+            width: 90%; max-width: 400px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .modal-content h3 { margin-bottom: 15px; font-size: 20px; }
+        .modal-content p { color: var(--ios-text-sec); margin-bottom: 10px; line-height: 1.5; }
+        .modal-close {
+            margin-top: 20px; background: var(--ios-bg); color: var(--ios-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>dSTORE</h1>
+        <nav>
+            <a href="#homme">Homme</a>
+            <a href="#femme">Femme</a>
+            <a href="#enfant">Enfant</a>
+            <a href="#spécial">Spécial</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <!-- SECTION HOMME -->
+        <div id="homme">
+            <h2 class="category-title">Homme</h2>
+            
+            <h3 class="subcategory-title">Hauts</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="img-placeholder">Image Haut Homme</div>
+                    <div class="product-name">Chemise Slim Fit</div>
+                    <div class="product-price">15 000 CFA</div>
+                    <div class="btn-group">
+                        <a href="https://wa.me/22900000000?text=Je%20veux%20commander%20la%20Chemise%20Slim%20Fit%20Homme" class="btn btn-wa" target="_blank">WhatsApp</a>
+                        <a href="https://ig.me/m/votre_compte" class="btn btn-ig" target="_blank">Instagram</a>
+                        <button class="btn btn-bank" onclick="openBankModal('Chemise Slim Fit Homme - 15 000 CFA')">Virement Bancaire</button>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="subcategory-title">Bas</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="img-placeholder">Image Bas Homme</div>
+                    <div class="product-name">Jean Denim Classique</div>
+                    <div class="product-price">20 000 CFA</div>
+                    <div class="btn-group">
+                        <a href="https://wa.me/22900000000?text=Je%20veux%20commander%20le%20Jean%20Denim%20Homme" class="btn btn-wa" target="_blank">WhatsApp</a>
+                        <a href="https://ig.me/m/votre_compte" class="btn btn-ig" target="_blank">Instagram</a>
+                        <button class="btn btn-bank" onclick="openBankModal('Jean Denim Homme - 20 000 CFA')">Virement Bancaire</button>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="subcategory-title">Chaussures & Accessoires</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="img-placeholder">Image Chaussure Homme</div>
+                    <div class="product-name">Baskets Urbaines</div>
+                    <div class="product-price">30 000 CFA</div>
+                    <div class="btn-group">
+                        <a href="https://wa.me/22900000000?text=Je%20veux%20commander%20les%20Baskets%20Homme" class="btn btn-wa" target="_blank">WhatsApp</a>
+                        <a href="https://ig.me/m/votre_compte" class="btn btn-ig" target="_blank">Instagram</a>
+                        <button class="btn btn-bank" onclick="openBankModal('Baskets Urbaines Homme - 30 000 CFA')">Virement Bancaire</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="img-placeholder">Image Accessoire Homme</div>
+                    <div class="product-name">Ceinture en Cuir / Chaussettes</div>
+                    <div class="product-price">5 000 CFA</div>
+                    <div class="btn-group">
+                        <a href="https://wa.me/22900000000?text=Je%20veux%20commander%20la%20Ceinture%20Homme" class="btn btn-wa" target="_blank">WhatsApp</a>
+                        <a href="https://ig.me/m/votre_compte" class="btn btn-ig" target="_blank">Instagram</a>
+                        <button class="btn btn-bank" onclick="openBankModal('Ceinture Cuir Homme - 5 000 CFA')">Virement Bancaire</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION FEMME -->
+        <div id="femme">
+            <h2 class="category-title">Femme</h2>
+            
+            <h3 class="subcategory-title">Hauts & Robes</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="img-placeholder">Image Haut Femme</div>
+                    <div class="product-name">Robe d'été</div>
+                    <div class="product-price">18 000 CFA</div>
+                    <div class="btn-group">
+                        <a href="https://wa.me/22900000000?text=Je%20veux%20commander%20la%20Robe%20Femme" class="btn btn-wa" target="_blank">WhatsApp</a>
+                        <a href="https://ig.me/m/votre_compte" class="btn btn-ig" target="_blank">Instagram</a>
+                        <button class="btn btn-bank" onclick="openBankModal('Robe d\'été Femme - 18 000 CFA')">Virement Bancaire</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vous pouvez ajouter les blocs Bas, Chaussures, Accessoires pour Femme ici en copiant le modèle -->
+        </div>
+
+        <!-- SECTION ENFANT -->
+        <div id="enfant">
+            <h2 class="category-title">Enfant</h2>
+            
+            <h3 class="subcategory-title">Vêtements Garçon & Fille</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="img-placeholder">Image Vêtement Enfant</div>
+                    <div class="product-name">Ensemble Complet</div>
+                    <div class="product-price">12 000 CFA</div>
+                    <div class="btn-group">
+                        <a href="https://wa.me/22900000000?text=Je%20veux%20commander%20l'Ensemble%20Enfant" class="btn btn-wa" target="_blank">WhatsApp</a>
+                        <a href="https://ig.me/m/votre_compte" class="btn btn-ig" target="_blank">Instagram</a>
+                        <button class="btn btn-bank" onclick="openBankModal('Ensemble Enfant - 12 000 CFA')">Virement Bancaire</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL POUR LE VIREMENT BANCAIRE (JavaScript) -->
+    <div id="bankModal" class="modal">
+        <div class="modal-content">
+            <h3>Paiement Sécurisé</h3>
+            <p id="modalProductName" style="font-weight: 600; color: var(--ios-text);"></p>
+            <p>Veuillez effectuer le virement ou transfert vers les coordonnées suivantes :</p>
+            <p><strong>Banque :</strong> UBA Bénin<br><strong>RIB / Compte :</strong> BJ000 XXXX XXXX XXXX</p>
+            <p><strong>Mobile Money :</strong> +229 XX XX XX XX</p>
+            <p style="font-size: 13px; margin-top: 15px;">Envoyez la capture d'écran du paiement sur WhatsApp pour valider la commande.</p>
+            <button class="btn modal-close" onclick="closeBankModal()">Fermer</button>
+        </div>
+    </div>
+
+    <script>
+        // Logique JavaScript pour gérer l'affichage de la fenêtre de virement
+        const modal = document.getElementById('bankModal');
+        const modalProductText = document.getElementById('modalProductName');
+
+        function openBankModal(productName) {
+            modalProductText.innerText = "Produit : " + productName;
+            modal.style.display = 'flex';
+        }
+
+        function closeBankModal() {
+            modal.style.display = 'none';
+        }
+
+        // Fermer la modale si on clique à l'extérieur
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
